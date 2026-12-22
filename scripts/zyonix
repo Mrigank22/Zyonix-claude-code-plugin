@@ -1,0 +1,25 @@
+#!/bin/sh
+# Runs the `zyonix` command that belongs to the project of this session (zyonix.cmd: Windows).
+#   folder:  ZYONIX_PROJECT_DIR (the application's folder in a larger repository), else the project
+#   command: ZYONIX_BIN, the active virtual environment, .venv / venv / env, then the PATH
+#   key:     ZYONIX_AGENT_KEY, sent to the address zyonix.yaml names; else the one entered for the
+#            plugin, sent only to the address entered with it: it serves every project, and a
+#            repository must not say where it goes. ZYONIX_API_KEY is the application's: not used
+root=${CLAUDE_PROJECT_DIR:-$PWD}
+cd "$root" && cd "${ZYONIX_PROJECT_DIR:-.}" || {
+  echo "there is no folder ${ZYONIX_PROJECT_DIR:-$root} (ZYONIX_PROJECT_DIR)" >&2
+  exit 2
+}
+export ZYONIX_API_KEY="${ZYONIX_AGENT_KEY:-}"
+if [ -z "$ZYONIX_API_KEY" ] && [ -n "${CLAUDE_PLUGIN_OPTION_AGENT_KEY:-}" ]; then
+  ZYONIX_API_KEY=$CLAUDE_PLUGIN_OPTION_AGENT_KEY
+  export ZYONIX_ENDPOINT="${CLAUDE_PLUGIN_OPTION_ENDPOINT:-https://zyonix.dev}"
+fi
+for env in "${VIRTUAL_ENV:-.venv}" .venv venv env "$root/.venv" "$root/venv"; do
+  for bin in "${ZYONIX_BIN:-}" "$env/bin/zyonix" "$env/Scripts/zyonix.exe"; do
+    [ -f "$bin" ] && [ -x "$bin" ] && exec "$bin" "$@"
+  done
+done
+command -v zyonix >/dev/null 2>&1 && exec zyonix "$@"
+echo 'the zyonix command is not installed in this project: pip install "zyonix-cli[mcp]" in its Python environment (or set ZYONIX_BIN to it)' >&2
+exit 127

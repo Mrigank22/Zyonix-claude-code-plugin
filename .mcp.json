@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "zyonix": {
+      "command": "${CLAUDE_PLUGIN_ROOT}/scripts/zyonix",
+      "args": ["mcp"],
+      "env": {
+        "CLAUDE_PLUGIN_OPTION_AGENT_KEY": "${user_config.agent_key}",
+        "CLAUDE_PLUGIN_OPTION_ENDPOINT": "${user_config.endpoint}"
+      }
+    }
+  }
+}

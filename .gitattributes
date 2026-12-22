@@ -1,0 +1,4 @@
+# sh does not run a script with Windows line endings, whatever git's setting on the machine
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.png binary

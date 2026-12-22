@@ -1,0 +1,29 @@
+{
+  "name": "zyonix",
+  "displayName": "Zyonix",
+  "version": "0.1.0",
+  "description": "Shows Claude Code what your AI agent did in production, finds the cause of each problem in your code, suggests the fix and has it checked against the recorded cases.",
+  "author": {"name": "Zyonix", "url": "https://zyonix.dev"},
+  "homepage": "https://zyonix.dev",
+  "documentationUrl": "https://zyonix.dev/docs/cli/claude-code-plugin/",
+  "license": "Apache-2.0",
+  "keywords": ["ai-agents", "reliability", "observability", "debugging", "mcp"],
+  "icon": "./.claude-plugin/icon.png",
+  "network": {"hosts": ["zyonix.dev"]},
+  "userConfig": {
+    "agent_key": {
+      "type": "string",
+      "title": "Zyonix agent key",
+      "description": "A key of the kind \"agent\" (Zyonix website: Team, API keys). It can read, check a fix and leave a draft, and nothing else. It is used in every project where this plugin is on: with more than one agent leave it empty and set ZYONIX_AGENT_KEY in each project's .claude/settings.local.json.",
+      "sensitive": true,
+      "required": false
+    },
+    "endpoint": {
+      "type": "string",
+      "title": "Zyonix address for that key",
+      "description": "The only address that key is sent to. Change it if you run your own Zyonix.",
+      "default": "https://zyonix.dev",
+      "required": false
+    }
+  }
+}

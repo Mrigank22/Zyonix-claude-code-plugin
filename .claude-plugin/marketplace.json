@@ -1,0 +1,12 @@
+{
+  "name": "zyonix",
+  "description": "Zyonix for Claude Code",
+  "owner": {"name": "Zyonix", "url": "https://zyonix.dev"},
+  "plugins": [
+    {
+      "name": "zyonix",
+      "source": "./",
+      "description": "Shows Claude Code what your AI agent did in production, finds the cause of each problem in your code, suggests the fix and has it checked against the recorded cases."
+    }
+  ]
+}
