@@ -30,10 +30,11 @@ developer entered one there.
 | the problems of another application | The key belongs to another agent in Zyonix: set `ZYONIX_AGENT_KEY` for this project, as above |
 | the host is not allowed; cannot reach it; a certificate is not trusted | `endpoint`, `egress_allow` and `ca_file` in `zyonix.yaml` (`https://zyonix.dev/docs/sdk/configuration/`). For an account on zyonix.dev: `endpoint: https://zyonix.dev` |
 | this Zyonix server does not have this yet | The server is older than this plugin: whoever runs it updates it. Until then problems, runs step by step and comparisons are missing; issues, their evidence, the map, previews and drafts work |
+| nothing is wrong (`ready` is `true`), but the tools are missing | Claude Code tried before everything was in place, and it tries a server that failed to start again only after 15 minutes: the developer opens `/mcp`, chooses `zyonix`, then **Reconnect** |
 | no `zyonix.yaml`, although the application has one | The application is in a folder of a larger repository: set `ZYONIX_PROJECT_DIR` next to the key, relative to the project folder |
 
-After a change to settings or keys the developer restarts the session; after an installation,
-`/mcp` and reconnect `zyonix` is enough. Then call `zyonix_list_issues` again.
+After a change to settings or keys the developer restarts the session. After an installation a
+restart is not enough: `/mcp`, `zyonix`, **Reconnect**. Then call `zyonix_list_issues` again.
 
 ## 3. Does the application report?
 

@@ -64,6 +64,10 @@ You need Claude Code, Python 3.10 or newer, and an application that
 
 4. Start a session and run `/zyonix:setup`.
 
+If the Zyonix tools are missing although everything is in place, open `/mcp`, choose `zyonix`, then
+**Reconnect**: after a failed start, for example because `zyonix-cli` was installed later, Claude Code
+waits 15 minutes before it tries again.
+
 To update the plugin, run both commands, then restart Claude Code:
 
 ```

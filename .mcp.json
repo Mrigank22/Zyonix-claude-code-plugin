@@ -4,6 +4,10 @@
       "command": "${CLAUDE_PLUGIN_ROOT}/scripts/zyonix",
       "args": ["mcp"],
       "env": {
+        "ZYONIX_PROJECT_DIR": "${ZYONIX_PROJECT_DIR:-}",
+        "ZYONIX_BIN": "${ZYONIX_BIN:-}",
+        "VIRTUAL_ENV": "${VIRTUAL_ENV:-}",
+        "ZYONIX_AGENT_KEY": "${ZYONIX_AGENT_KEY:-}",
         "CLAUDE_PLUGIN_OPTION_AGENT_KEY": "${user_config.agent_key}",
         "CLAUDE_PLUGIN_OPTION_ENDPOINT": "${user_config.endpoint}"
       }

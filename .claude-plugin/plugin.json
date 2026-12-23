@@ -1,7 +1,7 @@
 {
   "name": "zyonix",
   "displayName": "Zyonix",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Shows Claude Code what your AI agent did in production, finds the cause of each problem in your code, suggests the fix and has it checked against the recorded cases.",
   "author": {"name": "Zyonix", "url": "https://zyonix.dev"},
   "homepage": "https://zyonix.dev",
